@@ -1,0 +1,9 @@
+appId: com.sootbean.previewproof
+---
+- launchApp
+- assertVisible: "Count: 0"
+- tapOn:
+    id: increment
+- assertVisible: "Count: 1"
+- tapOn: Increment count
+- assertVisible: "Count: 2"
