@@ -1,0 +1,26 @@
+name: Report Card comment check
+on:
+  pull_request:
+    paths:
+      - .github/workflows/report-card-comment-check.yml
+jobs:
+  report-card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: "false"
+      # stops at its first step on purpose
+      - uses: sootbean/soot-preview-action@v1
+        with:
+          mode: report-card
+          package-manager: stop-here
+          tests: .maestro/count.yaml
+          start: npm run start
+          ios-build: npm run ios -- --no-bundler
