@@ -1,7 +1,7 @@
-name: Android build, next action and current v1
+name: pnpm lockfile without a version, next action and current v1
 on:
   push:
-    branches: [android-action-test]
+    branches: [pnpm-action-test]
 permissions:
   contents: read
   id-token: write
