@@ -1,22 +1,12 @@
 name: Android build, next action and current v1
 on:
   push:
-    branches: [android-action-test]
+    branches: [old-expo-android]
 permissions:
   contents: read
   id-token: write
   actions: read
 jobs:
-  next:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/peach-action
-        with:
-          mode: build
-          platform: android
-          start: npx expo start --port 8081
   current:
     runs-on: ubuntu-latest
     timeout-minutes: 30
