@@ -1,0 +1,26 @@
+name: Report Card, next action
+on:
+  push:
+    branches: [report-card-action-test]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  id-token: write
+jobs:
+  next:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: "false"
+      - uses: ./.github/peach-action
+        with:
+          mode: report-card
+          report-card: minimal
+          tests: .maestro/count.yaml
+          start: npm run start
+          ios-build: npm run ios -- --no-bundler
+          build-env: |
+            EXPO_PUBLIC_PROOF_API=https://one.example.com
